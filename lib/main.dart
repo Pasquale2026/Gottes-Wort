@@ -1,3 +1,4 @@
+import 'pages/bible_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -229,7 +230,14 @@ class HomePage extends StatelessWidget {
                 icon: Icons.menu_book_rounded,
                 title: 'Die Bibel',
                 subtitle: 'Altes und Neues Testament',
-                onTap: () {},
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const BiblePage(),
+                    ),
+                  );
+                },
               ),
 
               MenuCard(
