@@ -1,5 +1,5 @@
 import 'pages/bible_page.dart';
-import 'pages/daily_story_page.dart';
+import 'pages/story_list_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -249,7 +249,7 @@ MenuCard(
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const DailyStoryPage(),
+        builder: (context) => const StoryListPage(),
       ),
     );
   },
