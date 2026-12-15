@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'bible_reader_page.dart';
+import 'adam_eva_story_page.dart';
 
 class DailyStoryPage extends StatelessWidget {
   const DailyStoryPage({super.key});
@@ -25,7 +26,7 @@ class DailyStoryPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Image.network(
-              'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee',
+              'https://images.unsplash.com/photo-1500530850855697-b586d89ba3ee',
               height: 220,
               width: double.infinity,
               fit: BoxFit.cover,
@@ -34,8 +35,11 @@ class DailyStoryPage extends StatelessWidget {
                   height: 220,
                   color: const Color(0xFFE9DFC9),
                   child: const Center(
-                    child: Icon(Icons.auto_stories,
-                        size: 65, color: gold),
+                    child: Icon(
+                      Icons.auto_stories,
+                      size: 65,
+                      color: gold,
+                    ),
                   ),
                 );
               },
@@ -76,12 +80,12 @@ class DailyStoryPage extends StatelessWidget {
 
                   _section(
                     '1. Noah vertraut Gott',
-                    'Die Menschen auf der Erde hatten sich immer weiter von Gott entfernt. Doch Noah war anders. Er vertraute Gott und wollte seinen Weg gehen. Gott sah Noahs Glauben und sprach zu ihm.',
+                    'Die Menschen auf der Erde entfernten sich immer weiter von Gott. Doch Noah lebte gerecht und vertraute Gott. Eines Tages sprach Gott zu ihm und kündigte eine große Flut an. Noah sollte eine Arche bauen, um seine Familie und die Tiere zu retten.',
                   ),
 
                   _section(
                     '2. Der Bau der Arche',
-                    'Gott sagte Noah, dass eine große Flut kommen würde. Er gab ihm den Auftrag, ein großes Schiff zu bauen: die Arche. Noah sollte darin seine Familie und Tiere in Sicherheit bringen. Obwohl der Auftrag riesig war, vertraute Noah Gott und begann mit der Arbeit.',
+                    'Noah machte sich an die Arbeit. Er baute die Arche genau so, wie Gott es ihm aufgetragen hatte. Vielleicht verstanden die Menschen um ihn herum nicht, warum er das tat. Trotzdem blieb Noah gehorsam und vertraute auf Gottes Wort.',
                   ),
 
                   _section(
@@ -91,10 +95,11 @@ class DailyStoryPage extends StatelessWidget {
 
                   _section(
                     '4. Gottes Versprechen',
-                    'Nach langer Zeit ging das Wasser zurück. Noah konnte die Arche verlassen. Er dankte Gott. Danach setzte Gott einen Regenbogen an den Himmel. Er sollte ein Zeichen seines Versprechens sein: Gott würde die Erde nie wieder durch eine solche Flut zerstören.',
+                    'Nach langer Zeit ging das Wasser zurück. Noah verließ die Arche und dankte Gott. Gott schloss einen Bund mit Noah und versprach, die Erde nie wieder durch eine solche Flut zu zerstören. Als Zeichen dieses Versprechens setzte Gott den Regenbogen an den Himmel.',
                   ),
 
                   const SizedBox(height: 20),
+
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
@@ -116,7 +121,7 @@ class DailyStoryPage extends StatelessWidget {
                         ),
                         SizedBox(height: 12),
                         Text(
-                          'Auch wenn wir nicht immer verstehen, warum etwas geschieht, dürfen wir Gott vertrauen. Noah zeigt uns, dass Glaube bedeutet, auch dann auf Gott zu hören, wenn der Weg schwierig erscheint.',
+                          'Auch wenn wir nicht immer verstehen, warum etwas geschieht, dürfen wir Gott vertrauen. Noah zeigt uns, wie wichtig Geduld, Mut und Vertrauen sind. Gottes Versprechen erinnert uns daran, dass er uns nicht vergisst.',
                           style: TextStyle(
                             color: textColor,
                             fontSize: 16,
@@ -128,6 +133,7 @@ class DailyStoryPage extends StatelessWidget {
                   ),
 
                   const SizedBox(height: 25),
+
                   const Text(
                     'LIES DIE GESCHICHTE IN DER BIBEL',
                     style: TextStyle(
@@ -137,6 +143,7 @@ class DailyStoryPage extends StatelessWidget {
                       fontSize: 12,
                     ),
                   ),
+
                   const SizedBox(height: 12),
 
                   SizedBox(
@@ -173,6 +180,41 @@ class DailyStoryPage extends StatelessWidget {
                       ),
                     ),
                   ),
+
+                  const SizedBox(height: 15),
+
+                  SizedBox(
+                    width: double.infinity,
+                    height: 55,
+                    child: ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFE9DFC9),
+                        foregroundColor: textColor,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const AdamEvaStoryPage(),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.auto_stories),
+                      label: const Text(
+                        'ADAM UND EVA – NÄCHSTE GESCHICHTE',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ),
+                  ),
+
                   const SizedBox(height: 25),
                 ],
               ),
