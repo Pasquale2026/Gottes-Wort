@@ -1,5 +1,12 @@
-
 import 'package:flutter/material.dart';
+import 'bible_chapters_page.dart';
+
+class BibleBook {
+  final String id;
+  final String name;
+
+  const BibleBook(this.id, this.name);
+}
 
 class BiblePage extends StatelessWidget {
   const BiblePage({super.key});
@@ -8,76 +15,76 @@ class BiblePage extends StatelessWidget {
   static const Color background = Color(0xFFFAF8F3);
   static const Color textColor = Color(0xFF332F29);
 
-  static const List<String> oldTestament = [
-    '1. Mose',
-    '2. Mose',
-    '3. Mose',
-    '4. Mose',
-    '5. Mose',
-    'Josua',
-    'Richter',
-    'Rut',
-    '1. Samuel',
-    '2. Samuel',
-    '1. Könige',
-    '2. Könige',
-    '1. Chronik',
-    '2. Chronik',
-    'Esra',
-    'Nehemia',
-    'Ester',
-    'Hiob',
-    'Psalmen',
-    'Sprüche',
-    'Prediger',
-    'Hohelied',
-    'Jesaja',
-    'Jeremia',
-    'Klagelieder',
-    'Hesekiel',
-    'Daniel',
-    'Hosea',
-    'Joel',
-    'Amos',
-    'Obadja',
-    'Jona',
-    'Micha',
-    'Nahum',
-    'Habakuk',
-    'Zefanja',
-    'Haggai',
-    'Sacharja',
-    'Maleachi',
+  static const List<BibleBook> oldTestament = [
+    BibleBook('GEN', '1. Mose'),
+    BibleBook('EXO', '2. Mose'),
+    BibleBook('LEV', '3. Mose'),
+    BibleBook('NUM', '4. Mose'),
+    BibleBook('DEU', '5. Mose'),
+    BibleBook('JOS', 'Josua'),
+    BibleBook('JDG', 'Richter'),
+    BibleBook('RUT', 'Ruth'),
+    BibleBook('1SA', '1. Samuel'),
+    BibleBook('2SA', '2. Samuel'),
+    BibleBook('1KI', '1. Könige'),
+    BibleBook('2KI', '2. Könige'),
+    BibleBook('1CH', '1. Chronik'),
+    BibleBook('2CH', '2. Chronik'),
+    BibleBook('EZR', 'Esra'),
+    BibleBook('NEH', 'Nehemia'),
+    BibleBook('EST', 'Esther'),
+    BibleBook('JOB', 'Hiob'),
+    BibleBook('PSA', 'Psalmen'),
+    BibleBook('PRO', 'Sprüche'),
+    BibleBook('ECC', 'Prediger'),
+    BibleBook('SNG', 'Hohelied'),
+    BibleBook('ISA', 'Jesaja'),
+    BibleBook('JER', 'Jeremia'),
+    BibleBook('LAM', 'Klagelieder'),
+    BibleBook('EZK', 'Hesekiel'),
+    BibleBook('DAN', 'Daniel'),
+    BibleBook('HOS', 'Hosea'),
+    BibleBook('JOL', 'Joel'),
+    BibleBook('AMO', 'Amos'),
+    BibleBook('OBA', 'Obadja'),
+    BibleBook('JON', 'Jona'),
+    BibleBook('MIC', 'Micha'),
+    BibleBook('NAM', 'Nahum'),
+    BibleBook('HAB', 'Habakuk'),
+    BibleBook('ZEP', 'Zephanja'),
+    BibleBook('HAG', 'Haggai'),
+    BibleBook('ZEC', 'Sacharja'),
+    BibleBook('MAL', 'Maleachi'),
   ];
 
-  static const List<String> newTestament = [
-    'Matthäus',
-    'Markus',
-    'Lukas',
-    'Johannes',
-    'Apostelgeschichte',
-    'Römer',
-    '1. Korinther',
-    '2. Korinther',
-    'Galater',
-    'Epheser',
-    'Philipper',
-    'Kolosser',
-    '1. Thessalonicher',
-    '2. Thessalonicher',
-    '1. Timotheus',
-    '2. Timotheus',
-    'Titus',
-    'Philemon',
-    'Hebräer',
-    'Jakobus',
-    '1. Petrus',
-    '2. Petrus',
-    '1. Johannes',
-    '2. Johannes',
-    '3. Johannes',
-    'Judas',
-    'Offenbarung',
+  static const List<BibleBook> newTestament = [
+    BibleBook('MAT', 'Matthäus'),
+    BibleBook('MRK', 'Markus'),
+    BibleBook('LUK', 'Lukas'),
+    BibleBook('JHN', 'Johannes'),
+    BibleBook('ACT', 'Apostelgeschichte'),
+    BibleBook('ROM', 'Römer'),
+    BibleBook('1CO', '1. Korinther'),
+    BibleBook('2CO', '2. Korinther'),
+    BibleBook('GAL', 'Galater'),
+    BibleBook('EPH', 'Epheser'),
+    BibleBook('PHP', 'Philipper'),
+    BibleBook('COL', 'Kolosser'),
+    BibleBook('1TH', '1. Thessalonicher'),
+    BibleBook('2TH', '2. Thessalonicher'),
+    BibleBook('1TI', '1. Timotheus'),
+    BibleBook('2TI', '2. Timotheus'),
+    BibleBook('TIT', 'Titus'),
+    BibleBook('PHM', 'Philemon'),
+    BibleBook('HEB', 'Hebräer'),
+    BibleBook('JAS', 'Jakobus'),
+    BibleBook('1PE', '1. Petrus'),
+    BibleBook('2PE', '2. Petrus'),
+    BibleBook('1JN', '1. Johannes'),
+    BibleBook('2JN', '2. Johannes'),
+    BibleBook('3JN', '3. Johannes'),
+    BibleBook('JUD', 'Judas'),
+    BibleBook('REV', 'Offenbarung'),
   ];
 
   @override
@@ -88,114 +95,114 @@ class BiblePage extends StatelessWidget {
         backgroundColor: background,
         foregroundColor: textColor,
         elevation: 0,
-        title: const Text(
-          'Die Bibel',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        title: const Text('Die Bibel'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(18),
         children: [
           const Text(
-            'GOTTES WORT',
+            'DAS WORT GOTTES',
             style: TextStyle(
               color: gold,
-              fontSize: 13,
-              letterSpacing: 3,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
+              letterSpacing: 3,
             ),
           ),
           const SizedBox(height: 8),
           const Text(
-            'Entdecke die Bibel',
+            'Die Heilige Schrift',
             style: TextStyle(
               color: textColor,
-              fontSize: 27,
+              fontSize: 28,
               fontWeight: FontWeight.bold,
             ),
           ),
           const SizedBox(height: 8),
           const Text(
-            '66 Bücher voller Geschichten, Weisheit und Hoffnung.',
+            'Entdecke die Bücher des Alten und Neuen Testaments.',
             style: TextStyle(
-              color: Colors.black54,
-              fontSize: 15,
+              color: Color(0xFF81796D),
+              fontSize: 14,
+              height: 1.5,
             ),
           ),
-          const SizedBox(height: 25),
-
+          const SizedBox(height: 24),
           _buildTestament(
-            title: 'Altes Testament',
-            subtitle: '39 Bücher',
-            books: oldTestament,
-            icon: Icons.menu_book,
+            context,
+            'ALTES TESTAMENT',
+            oldTestament,
           ),
-
-          const SizedBox(height: 16),
-
+          const SizedBox(height: 18),
           _buildTestament(
-            title: 'Neues Testament',
-            subtitle: '27 Bücher',
-            books: newTestament,
-            icon: Icons.auto_stories,
+            context,
+            'NEUES TESTAMENT',
+            newTestament,
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            'Lutherbibel 1912 · Übersetzung von Martin Luther · Public Domain · Quelle: eBible.org',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Color(0xFF8A8174),
+              fontSize: 11,
+              height: 1.5,
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildTestament({
-    required String title,
-    required String subtitle,
-    required List<String> books,
-    required IconData icon,
-  }) {
-    return Card(
-      color: Colors.white,
-      elevation: 1,
-      shape: RoundedRectangleBorder(
+  Widget _buildTestament(
+    BuildContext context,
+    String title,
+    List<BibleBook> books,
+  ) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: gold.withValues(alpha: 0.25),
+        ),
       ),
       child: ExpansionTile(
-        leading: Icon(
-          icon,
-          color: gold,
-          size: 28,
-        ),
+        initiallyExpanded: title == 'ALTES TESTAMENT',
+        iconColor: gold,
+        collapsedIconColor: gold,
         title: Text(
           title,
           style: const TextStyle(
             color: textColor,
             fontWeight: FontWeight.bold,
-            fontSize: 18,
+            letterSpacing: 1.5,
           ),
         ),
-        subtitle: Text(
-          subtitle,
-          style: const TextStyle(color: Colors.black54),
-        ),
-        iconColor: gold,
-        collapsedIconColor: gold,
         children: books.map((book) {
           return ListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 24,
-            ),
             title: Text(
-              book,
+              book.name,
               style: const TextStyle(
                 color: textColor,
                 fontSize: 15,
               ),
             ),
             trailing: const Icon(
-              Icons.chevron_right,
+              Icons.arrow_forward_ios,
+              size: 15,
               color: gold,
             ),
             onTap: () {
-              // Kapitel und Bibeltexte ergänzen wir später.
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => BibleChaptersPage(
+                    bookId: book.id,
+                    bookName: book.name,
+                  ),
+                ),
+              );
             },
           );
         }).toList(),
