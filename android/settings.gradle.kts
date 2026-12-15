@@ -14,14 +14,13 @@ pluginManagement {
 
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
-    repositories {
-        google()
-        maven {
-            url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
-        }
-        mavenCentral()
-        gradlePluginPortal()
+ repositories {
+    google()
+    maven {
+        url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
     }
+    gradlePluginPortal()
+}
 }
 
 plugins {
