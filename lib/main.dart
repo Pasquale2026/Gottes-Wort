@@ -1,4 +1,5 @@
 import 'pages/bible_page.dart';
+import 'pages/daily_story_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -240,12 +241,19 @@ class HomePage extends StatelessWidget {
                 },
               ),
 
-              MenuCard(
-                icon: Icons.auto_stories_rounded,
-                title: 'Geschichte des Tages',
-                subtitle: 'Die Bibel einfach verstehen',
-                onTap: () {},
-              ),
+MenuCard(
+  icon: Icons.auto_stories_rounded,
+  title: 'Geschichte des Tages',
+  subtitle: 'Die Bibel einfach verstehen',
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const DailyStoryPage(),
+      ),
+    );
+  },
+),
 
               MenuCard(
                 icon: Icons.wb_sunny_outlined,
