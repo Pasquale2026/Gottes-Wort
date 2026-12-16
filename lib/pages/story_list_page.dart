@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'daily_story_page.dart';
 import 'adam_eva_story_page.dart';
+import 'abraham_story_page.dart';
 
 class StoryListPage extends StatelessWidget {
   const StoryListPage({super.key});
@@ -93,6 +94,25 @@ class StoryListPage extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                       builder: (context) => const DailyStoryPage(),
+                    ),
+                  );
+                },
+              ),
+
+              const SizedBox(height: 16),
+
+              _StoryCard(
+                number: '03',
+                icon: Icons.landscape_rounded,
+                title: 'Abraham',
+                subtitle: 'Gottes Ruf und sein Versprechen',
+                description:
+                    'Ein Mann, der Gott vertraute und sich auf einen neuen Weg machte.',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const AbrahamStoryPage(),
                     ),
                   );
                 },
