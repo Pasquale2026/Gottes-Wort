@@ -5,6 +5,7 @@ import 'daily_story_page.dart';
 import 'adam_eva_story_page.dart';
 import 'abraham_story_page.dart';
 import 'isaak_jakob_story_page.dart';
+import 'josef_story_page.dart';
 
 class StoryListPage extends StatelessWidget {
   const StoryListPage({super.key});
@@ -38,26 +39,26 @@ class StoryListPage extends StatelessWidget {
                 letterSpacing: 2,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             const Text(
               'Geschichten, die uns begleiten.',
               style: TextStyle(
                 color: dark,
-                fontSize: 25,
+                fontSize: 27,
                 fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 10),
             const Text(
-              'Entdecke die Menschen, Ereignisse und Botschaften '
-              'der Bibel – einfach und verständlich erzählt.',
+              'Entdecke die wichtigsten Geschichten der Bibel '
+              'und lerne ihre Botschaft kennen.',
               style: TextStyle(
                 color: brown,
                 fontSize: 15,
-                height: 1.6,
+                height: 1.5,
               ),
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 25),
 
             _StoryCard(
               number: '01',
@@ -65,7 +66,8 @@ class StoryListPage extends StatelessWidget {
               title: 'Adam und Eva',
               subtitle: 'Der Garten Eden',
               description:
-                  'Die ersten Menschen und ihre Entscheidung im Paradies.',
+                  'Die Geschichte von der Erschaffung der Menschen '
+                  'und ihrer ersten Entscheidung.',
               onTap: () {
                 Navigator.push(
                   context,
@@ -84,7 +86,8 @@ class StoryListPage extends StatelessWidget {
               title: 'Noah und die große Arche',
               subtitle: 'Gottes Versprechen',
               description:
-                  'Eine Geschichte über Vertrauen, Hoffnung und einen Neuanfang.',
+                  'Noah vertraut Gott und baut eine Arche, '
+                  'die seine Familie und die Tiere rettet.',
               onTap: () {
                 Navigator.push(
                   context,
@@ -103,7 +106,8 @@ class StoryListPage extends StatelessWidget {
               title: 'Abraham',
               subtitle: 'Gottes Ruf und sein Versprechen',
               description:
-                  'Ein Mann, der Gott vertraute und sich auf einen neuen Weg machte.',
+                  'Abraham folgt Gottes Ruf und lernt, '
+                  'auf seine Versprechen zu vertrauen.',
               onTap: () {
                 Navigator.push(
                   context,
@@ -122,12 +126,33 @@ class StoryListPage extends StatelessWidget {
               title: 'Isaak und Jakob',
               subtitle: 'Gottes Weg mit einer Familie',
               description:
-                  'Eine Geschichte über Familie, Fehler, Vergebung und Gottes Treue.',
+                  'Eine Geschichte über Familie, Fehler, Vergebung '
+                  'und Gottes Treue.',
               onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => const IsaakJakobStoryPage(),
+                  ),
+                );
+              },
+            ),
+
+            const SizedBox(height: 16),
+
+            _StoryCard(
+              number: '05',
+              icon: Icons.star_rounded,
+              title: 'Josef und seine Brüder',
+              subtitle: 'Vom Verrat zur Vergebung',
+              description:
+                  'Eine Geschichte über Eifersucht, Vertrauen, '
+                  'Hoffnung und Vergebung.',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const JosefStoryPage(),
                   ),
                 );
               },
@@ -142,6 +167,10 @@ class StoryListPage extends StatelessWidget {
 }
 
 class _StoryCard extends StatelessWidget {
+  static const Color gold = Color(0xFFB28B49);
+  static const Color brown = Color(0xFF79694F);
+  static const Color dark = Color(0xFF3D3529);
+
   final String number;
   final IconData icon;
   final String title;
@@ -164,28 +193,33 @@ class _StoryCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(20),
       child: Container(
-        width: double.infinity,
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: StoryListPage.gold.withValues(alpha: 0.18),
+            color: gold.withValues(alpha: 0.18),
           ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.035),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
               width: 52,
               height: 52,
               decoration: BoxDecoration(
-                color: StoryListPage.gold.withValues(alpha: 0.12),
+                color: gold.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Icon(
                 icon,
-                color: StoryListPage.gold,
+                color: gold,
                 size: 27,
               ),
             ),
@@ -195,19 +229,19 @@ class _StoryCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'GESCHICHTE $number',
+                    number,
                     style: const TextStyle(
-                      color: StoryListPage.gold,
-                      fontSize: 10,
+                      color: gold,
+                      fontSize: 11,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 1.2,
+                      letterSpacing: 1.5,
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const SizedBox(height: 4),
                   Text(
                     title,
                     style: const TextStyle(
-                      color: StoryListPage.dark,
+                      color: dark,
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
                     ),
@@ -216,27 +250,27 @@ class _StoryCard extends StatelessWidget {
                   Text(
                     subtitle,
                     style: const TextStyle(
-                      color: StoryListPage.brown,
+                      color: brown,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   Text(
                     description,
                     style: const TextStyle(
-                      color: StoryListPage.brown,
-                      fontSize: 13,
-                      height: 1.5,
+                      color: brown,
+                      fontSize: 12,
+                      height: 1.4,
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 8),
             const Icon(
               Icons.chevron_right_rounded,
-              color: StoryListPage.gold,
+              color: gold,
             ),
           ],
         ),
