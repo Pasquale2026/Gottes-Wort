@@ -1,6 +1,11 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'data/daily_verses.dart';
+
 import 'pages/bible_page.dart';
 import 'pages/story_list_page.dart';
-import 'package:flutter/material.dart';
 
 void main() {
   runApp(const GottesWortApp());
@@ -119,8 +124,69 @@ class WelcomePage extends StatelessWidget {
   }
 }
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  String _dailyVerseText = 'Gottes Wort begleitet dich durch den Tag.';
+  String _dailyVerseReference = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDailyVerse();
+  }
+
+
+Future<void> _loadDailyVerse() async {
+  final now = DateTime.now();
+  final dayOfYear =
+      now.difference(DateTime(now.year, 1, 1)).inDays;
+
+  final isLeapYear =
+      DateTime(now.year, 3, 1)
+          .difference(DateTime(now.year, 1, 1))
+          .inDays == 60;
+
+  late final DailyVerseReference selected;
+
+  if (isLeapYear && now.month == 2 && now.day == 29) {
+    selected = DailyVerses.leapDayVerse;
+  } else {
+    final dayIndex = isLeapYear && now.isAfter(DateTime(now.year, 2, 29))
+        ? dayOfYear - 1
+        : dayOfYear;
+
+    selected = DailyVerses.verses[dayIndex];
+  }
+
+  final jsonString = await rootBundle.loadString(
+    'assets/bible/json/${selected.book}.json',
+  );
+
+  final bible = jsonDecode(jsonString);
+
+  final chapter = (bible['chapters'] as List).firstWhere(
+    (item) => item['number'] == selected.chapter,
+  );
+
+  final verse = (chapter['verses'] as List).firstWhere(
+    (item) => item['number'] == selected.verse.toString(),
+  );
+
+  if (!mounted) return;
+
+  setState(() {
+    _dailyVerseText = verse['text'];
+    _dailyVerseReference =
+        '${bible['name']} ${selected.chapter},${selected.verse}';
+  });
+}
+
 
   @override
   Widget build(BuildContext context) {
@@ -173,7 +239,7 @@ class HomePage extends StatelessWidget {
                   color: const Color(0xFFE9DFC9),
                   borderRadius: BorderRadius.circular(22),
                 ),
-                child: const Column(
+                child:  Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
@@ -193,7 +259,7 @@ class HomePage extends StatelessWidget {
                     ),
                     SizedBox(height: 8),
                     Text(
-                      'Der Herr ist mein Hirte, mir wird nichts mangeln.',
+                        _dailyVerseText,
                       style: TextStyle(
                         fontSize: 21,
                         height: 1.5,
@@ -203,7 +269,7 @@ class HomePage extends StatelessWidget {
                     ),
                     SizedBox(height: 14),
                     Text(
-                      'Psalm 23,1',
+                      _dailyVerseReference,
                       style: TextStyle(
                         color: GottesWortApp.brown,
                         fontWeight: FontWeight.w600,
