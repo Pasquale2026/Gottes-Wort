@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'data/daily_verses.dart';
-
+import 'pages/daily_prayer_page.dart';
 import 'pages/bible_page.dart';
 import 'pages/story_list_page.dart';
 
@@ -321,13 +321,19 @@ MenuCard(
   },
 ),
 
-              MenuCard(
-                icon: Icons.wb_sunny_outlined,
-                title: 'Gebet des Tages',
-                subtitle: 'Finde einen Moment der Ruhe',
-                onTap: () {},
-              ),
-
+MenuCard(
+  icon: Icons.wb_sunny_outlined,
+  title: 'Gebet des Tages',
+  subtitle: 'Finde einen Moment der Ruhe',
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const DailyPrayerPage(),
+      ),
+    );
+  },
+),
               MenuCard(
                 icon: Icons.favorite_border,
                 title: 'Meine Favoriten',
