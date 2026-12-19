@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-
+import '../services/favorites_service.dart';
 import 'daily_story_page.dart';
 import 'adam_eva_story_page.dart';
 import 'abraham_story_page.dart';
@@ -62,6 +62,7 @@ class StoryListPage extends StatelessWidget {
 
             _StoryCard(
               number: '01',
+              favoriteId: 'story_adam_eva',             
               icon: Icons.eco_rounded,
               title: 'Adam und Eva',
               subtitle: 'Der Garten Eden',
@@ -82,6 +83,7 @@ class StoryListPage extends StatelessWidget {
 
             _StoryCard(
               number: '02',
+              favoriteId: 'story_noah',
               icon: Icons.directions_boat_rounded,
               title: 'Noah und die große Arche',
               subtitle: 'Gottes Versprechen',
@@ -102,6 +104,7 @@ class StoryListPage extends StatelessWidget {
 
             _StoryCard(
               number: '03',
+              favoriteId: 'story_abraham',
               icon: Icons.landscape_rounded,
               title: 'Abraham',
               subtitle: 'Gottes Ruf und sein Versprechen',
@@ -122,8 +125,9 @@ class StoryListPage extends StatelessWidget {
 
             _StoryCard(
               number: '04',
-              icon: Icons.nightlight_round,
+              favoriteId: 'story_isaak_jakob',
               title: 'Isaak und Jakob',
+              icon: Icons.nightlight_round,
               subtitle: 'Gottes Weg mit einer Familie',
               description:
                   'Eine Geschichte über Familie, Fehler, Vergebung '
@@ -142,6 +146,7 @@ class StoryListPage extends StatelessWidget {
 
             _StoryCard(
               number: '05',
+              favoriteId: 'story_josef',
               icon: Icons.star_rounded,
               title: 'Josef und seine Brüder',
               subtitle: 'Vom Verrat zur Vergebung',
@@ -174,6 +179,7 @@ class _StoryCard extends StatelessWidget {
   final String number;
   final IconData icon;
   final String title;
+  final String favoriteId;
   final String subtitle;
   final String description;
   final VoidCallback onTap;
@@ -182,6 +188,7 @@ class _StoryCard extends StatelessWidget {
     required this.number,
     required this.icon,
     required this.title,
+    required this.favoriteId,
     required this.subtitle,
     required this.description,
     required this.onTap,
@@ -267,11 +274,45 @@ class _StoryCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
-            const Icon(
-              Icons.chevron_right_rounded,
-              color: gold,
-            ),
+const SizedBox(width: 8),
+
+StatefulBuilder(
+  builder: (context, setHeartState) {
+    return FutureBuilder<bool>(
+      future: FavoritesService.isFavorite(favoriteId),
+      builder: (context, snapshot) {
+        final isSaved = snapshot.data ?? false;
+
+        return IconButton(
+          onPressed: () async {
+            if (isSaved) {
+              await FavoritesService.removeFavorite(favoriteId);
+            } else {
+              await FavoritesService.addFavorite(
+                id: favoriteId,
+                title: title,
+                subtitle: description,
+                type: 'story',
+              );
+            }
+
+            setHeartState(() {});
+          },
+          icon: Icon(
+            isSaved ? Icons.favorite : Icons.favorite_border,
+            color: gold,
+            size: 23,
+          ),
+        );
+      },
+    );
+  },
+),
+
+const Icon(
+  Icons.chevron_right_rounded,
+  color: gold,
+),
           ],
         ),
       ),

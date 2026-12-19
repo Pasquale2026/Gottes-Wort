@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
+import '../services/favorites_service.dart';
 class BibleReaderPage extends StatefulWidget {
   final String bookId;
   final String bookName;
@@ -128,33 +128,82 @@ class _BibleReaderPageState extends State<BibleReaderPage> {
                         ),
                       ),
                       const SizedBox(height: 22),
-                      ...verses.map((verse) {
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 17),
-                          child: RichText(
-                            text: TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: '${verse['number']}  ',
-                                  style: const TextStyle(
-                                    color: gold,
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text: verse['text'],
-                                  style: const TextStyle(
-                                    color: textColor,
-                                    fontSize: 17,
-                                    height: 1.65,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      }),
+...verses.map((verse) {
+  final verseNumber = verse['number'].toString();
+  final verseId =
+      '${widget.bookId}_${currentChapter}_$verseNumber';
+
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 17),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: RichText(
+            text: TextSpan(
+              children: [
+                TextSpan(
+                  text: '$verseNumber  ',
+                  style: const TextStyle(
+                    color: gold,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                TextSpan(
+                  text: verse['text'],
+                  style: const TextStyle(
+                    color: textColor,
+                    fontSize: 17,
+                    height: 1.65,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        FutureBuilder<bool>(
+          future: FavoritesService.isFavorite(verseId),
+          builder: (context, snapshot) {
+            final isSaved = snapshot.data ?? false;
+
+            return IconButton(
+              visualDensity: VisualDensity.compact,
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(
+                minWidth: 36,
+                minHeight: 36,
+              ),
+              onPressed: () async {
+                if (isSaved) {
+                  await FavoritesService.removeFavorite(verseId);
+                } else {
+                  await FavoritesService.addFavorite(
+                    id: verseId,
+                    title: '${widget.bookName} $currentChapter, $verseNumber',
+                    subtitle: verse['text'],
+                    type: 'verse',
+                  );
+                }
+
+                if (mounted) {
+                  setState(() {});
+                }
+              },
+              icon: Icon(
+                isSaved
+                    ? Icons.favorite
+                    : Icons.favorite_border,
+                color: gold,
+                size: 22,
+              ),
+            );
+          },
+        ),
+      ],
+    ),
+  );
+}),
                       const SizedBox(height: 20),
                       const Divider(color: Color(0xFFE6DDCE)),
                       const SizedBox(height: 10),

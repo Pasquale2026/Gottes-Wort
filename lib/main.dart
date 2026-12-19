@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'data/daily_verses.dart';
 import 'pages/daily_prayer_page.dart';
+import 'pages/favorites_page.dart';
 import 'pages/bible_page.dart';
 import 'pages/story_list_page.dart';
 
@@ -334,13 +335,19 @@ MenuCard(
     );
   },
 ),
-              MenuCard(
-                icon: Icons.favorite_border,
-                title: 'Meine Favoriten',
-                subtitle: 'Deine gespeicherten Inhalte',
-                onTap: () {},
-              ),
-
+MenuCard(
+  icon: Icons.favorite_border,
+  title: 'Meine Favoriten',
+  subtitle: 'Deine gespeicherten Inhalte',
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const FavoritesPage(),
+      ),
+    );
+  },
+),
               const SizedBox(height: 25),
 
               const Center(
