@@ -1,3 +1,4 @@
+import 'pages/bible_quiz_page.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -62,6 +63,19 @@ class WelcomePage extends StatelessWidget {
                 Icons.add,
                 size: 95,
                 color: GottesWortApp.gold,
+              ),
+              MenuCard(
+                icon: Icons.quiz_outlined,
+                title: 'Bibel-Quiz',
+                subtitle: 'Teste dein Wissen über Gottes Wort',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const BibleQuizPage(),
+                    ),
+                  );
+                },
               ),
               const SizedBox(height: 25),
               const Text(
