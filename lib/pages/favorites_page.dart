@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 import '../services/favorites_service.dart';
+import 'bible_reader_page.dart';
+import 'adam_eva_story_page.dart';
+import 'daily_story_page.dart';
+import 'abraham_story_page.dart';
+import 'isaak_jakob_story_page.dart';
+import 'josef_story_page.dart';
 
 class FavoritesPage extends StatefulWidget {
   const FavoritesPage({super.key});
@@ -38,6 +44,58 @@ class _FavoritesPageState extends State<FavoritesPage> {
     await FavoritesService.removeFavorite(id);
     await loadFavorites();
   }
+void openFavorite(Map<String, dynamic> favorite) {
+  final id = favorite['id'] as String;
+  final type = favorite['type'] as String;
+
+  Widget? page;
+
+  if (type == 'verse') {
+    final parts = id.split('_');
+
+    if (parts.length == 3) {
+      final chapter = int.tryParse(parts[1]);
+      final title = favorite['title'] as String;
+      final bookName = title.substring(
+        0,
+        title.lastIndexOf(' $chapter,'),
+      );
+
+      if (chapter != null) {
+        page = BibleReaderPage(
+          bookId: parts[0],
+          bookName: bookName,
+          chapter: chapter,
+        );
+      }
+    }
+  } else if (type == 'story') {
+    switch (id) {
+      case 'story_adam_eva':
+        page = const AdamEvaStoryPage();
+        break;
+      case 'story_noah':
+        page = const DailyStoryPage();
+        break;
+      case 'story_abraham':
+        page = const AbrahamStoryPage();
+        break;
+      case 'story_isaak_jakob':
+        page = const IsaakJakobStoryPage();
+        break;
+      case 'story_josef':
+        page = const JosefStoryPage();
+        break;
+    }
+  }
+
+  if (page != null) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => page!),
+    );
+  }
+}
 
   IconData getIcon(String type) {
     switch (type) {
@@ -128,8 +186,10 @@ class _FavoritesPageState extends State<FavoritesPage> {
                       final id = favorite['id'] as String;
                       final type = favorite['type'] as String;
 
-                      return Container(
-                        margin: const EdgeInsets.only(bottom: 14),
+return InkWell(
+  onTap: () => openFavorite(favorite),
+  borderRadius: BorderRadius.circular(18),
+  child: Container(                        margin: const EdgeInsets.only(bottom: 14),
                         padding: const EdgeInsets.all(18),
                         decoration: BoxDecoration(
                           color: Colors.white,
@@ -188,7 +248,8 @@ class _FavoritesPageState extends State<FavoritesPage> {
                               tooltip: 'Aus Favoriten entfernen',
                             ),
                           ],
-                        ),
+),                   
+     ),
                       );
                     }),
                   ],
