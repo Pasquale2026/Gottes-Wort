@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 
 class BibleQuizPage extends StatefulWidget {
@@ -13,7 +14,7 @@ class _BibleQuizPageState extends State<BibleQuizPage> {
   static const brown = Color(0xFF79694F);
   static const dark = Color(0xFF3D3529);
 
-  final List<Map<String, dynamic>> questions = [
+  final List<Map<String, dynamic>> allQuestions = [
     {
       'question': 'Wie hieß der erste Mensch?',
       'answers': ['Noah', 'Adam', 'Abraham', 'Mose'],
@@ -69,7 +70,173 @@ class _BibleQuizPageState extends State<BibleQuizPage> {
       'answers': ['Ägypten', 'Rom', 'Babylon', 'Jerusalem'],
       'correct': 0,
     },
+
+    {
+      'question': 'Wer führte das Volk Israel aus Ägypten?',
+      'answers': ['David', 'Mose', 'Salomo', 'Elia'],
+      'correct': 1,
+    },
+    {
+      'question': 'Wie hieß der Bruder von Mose?',
+      'answers': ['Aaron', 'Josua', 'Samuel', 'Jakob'],
+      'correct': 0,
+    },
+    {
+      'question': 'Welches Meer teilte sich vor den Israeliten?',
+      'answers': ['Totes Meer', 'Rotes Meer', 'Mittelmeer', 'Galiläisches Meer'],
+      'correct': 1,
+    },
+    {
+      'question': 'Wie viele Gebote erhielt Mose?',
+      'answers': ['5', '7', '10', '12'],
+      'correct': 2,
+    },
+    {
+      'question': 'Wer besiegte den Riesen Goliath?',
+      'answers': ['Saul', 'David', 'Jonathan', 'Salomo'],
+      'correct': 1,
+    },
+    {
+      'question': 'Welches Instrument spielte David?',
+      'answers': ['Harfe', 'Trompete', 'Flöte', 'Trommel'],
+      'correct': 0,
+    },
+    {
+      'question': 'Wer war für seine große Weisheit bekannt?',
+      'answers': ['Saul', 'Salomo', 'Gideon', 'Simson'],
+      'correct': 1,
+    },
+    {
+      'question': 'Wer wurde von einem großen Fisch verschluckt?',
+      'answers': ['Daniel', 'Jona', 'Elia', 'Petrus'],
+      'correct': 1,
+    },
+    {
+      'question': 'Wer wurde in eine Löwengrube geworfen?',
+      'answers': ['Josef', 'Daniel', 'Mose', 'Jeremia'],
+      'correct': 1,
+    },
+    {
+      'question': 'Wer war die Mutter von Jesus?',
+      'answers': ['Marta', 'Maria', 'Elisabeth', 'Sara'],
+      'correct': 1,
+    },
+    {
+      'question': 'Wo wurde Jesus geboren?',
+      'answers': ['Nazareth', 'Jerusalem', 'Bethlehem', 'Jericho'],
+      'correct': 2,
+    },
+    {
+      'question': 'Wie hieß der Mann, der Jesus taufte?',
+      'answers': ['Johannes der Täufer', 'Petrus', 'Paulus', 'Andreas'],
+      'correct': 0,
+    },
+    {
+      'question': 'Wie viele Jünger hatte Jesus?',
+      'answers': ['7', '10', '12', '40'],
+      'correct': 2,
+    },
+    {
+      'question': 'Was verwandelte Jesus bei einer Hochzeit in Wein?',
+      'answers': ['Milch', 'Wasser', 'Öl', 'Traubensaft'],
+      'correct': 1,
+    },
+    {
+      'question': 'Mit wie vielen Broten und Fischen speiste Jesus die 5000?',
+      'answers': ['5 Brote und 2 Fische', '2 Brote und 5 Fische', '7 Brote und 7 Fische', '10 Brote und 1 Fisch'],
+      'correct': 0,
+    },
+    {
+      'question': 'Wer verleugnete Jesus dreimal?',
+      'answers': ['Johannes', 'Petrus', 'Judas', 'Thomas'],
+      'correct': 1,
+    },
+    {
+      'question': 'Wer verriet Jesus?',
+      'answers': ['Andreas', 'Judas Iskariot', 'Jakobus', 'Philippus'],
+      'correct': 1,
+    },
+    {
+      'question': 'Wie hieß der Zöllner, der auf einen Baum kletterte, um Jesus zu sehen?',
+      'answers': ['Zachäus', 'Nikodemus', 'Bartimäus', 'Lazarus'],
+      'correct': 0,
+    },
+    {
+      'question': 'Wen erweckte Jesus von den Toten?',
+      'answers': ['Lazarus', 'Mose', 'Stephanus', 'Johannes'],
+      'correct': 0,
+    },
+    {
+      'question': 'An welchem Tag ist Jesus auferstanden?',
+      'answers': ['Am ersten Tag der Woche', 'Am dritten Tag nach seiner Kreuzigung', 'Am siebten Tag', 'Nach vierzig Tagen'],
+      'correct': 1,
+    },
+    {
+      'question': 'Wie hieß der Apostel, der zunächst Saulus genannt wurde?',
+      'answers': ['Petrus', 'Paulus', 'Thomas', 'Matthäus'],
+      'correct': 1,
+    },
+    {
+      'question': 'Auf welcher Insel strandete Paulus nach einem Schiffbruch?',
+      'answers': ['Kreta', 'Zypern', 'Malta', 'Patmos'],
+      'correct': 2,
+    },
+    {
+      'question': 'Wer war der erste König Israels?',
+      'answers': ['David', 'Saul', 'Salomo', 'Hiskia'],
+      'correct': 1,
+    },
+    {
+      'question': 'Wie hieß die Schwester von Mose?',
+      'answers': ['Mirjam', 'Debora', 'Rut', 'Abigail'],
+      'correct': 0,
+    },
+    {
+      'question': 'Wer führte das Volk Israel nach Mose ins verheißene Land?',
+      'answers': ['Aaron', 'Josua', 'Kaleb', 'Samuel'],
+      'correct': 1,
+    },
+    {
+      'question': 'Welche Stadt fiel nach dem Blasen der Hörner und dem Rufen des Volkes?',
+      'answers': ['Jericho', 'Bethlehem', 'Nazareth', 'Damaskus'],
+      'correct': 0,
+    },
+    {
+      'question': 'Wer war die Schwiegermutter von Rut?',
+      'answers': ['Rahel', 'Naomi', 'Lea', 'Debora'],
+      'correct': 1,
+    },
+    {
+      'question': 'Welcher Prophet forderte die Propheten des Baal heraus?',
+      'answers': ['Jesaja', 'Elia', 'Jona', 'Hesekiel'],
+      'correct': 1,
+    },
+    {
+      'question': 'Wie hieß der Bruder von Petrus?',
+      'answers': ['Andreas', 'Johannes', 'Jakobus', 'Philippus'],
+      'correct': 0,
+    },
+    {
+      'question': 'Wer schrieb viele Briefe im Neuen Testament?',
+      'answers': ['Paulus', 'Pontius Pilatus', 'Herodes', 'Zachäus'],
+      'correct': 0,
+    },
   ];
+
+  late final List<Map<String, dynamic>> questions;
+
+  @override
+  void initState() {
+    super.initState();
+
+    final today = DateTime.now();
+    final seed = today.year * 10000 + today.month * 100 + today.day;
+
+    final dailyQuestions = List<Map<String, dynamic>>.from(allQuestions);
+    dailyQuestions.shuffle(Random(seed));
+
+    questions = dailyQuestions.take(10).toList();
+  }
 
   int currentQuestion = 0;
   int score = 0;
